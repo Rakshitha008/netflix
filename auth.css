@@ -1,0 +1,319 @@
+/* Simple Web Login & Sign-up Page - Light theme (diagram style) */
+:root {
+  --primary-blue: #2563eb;
+  --primary-blue-hover: #1d4ed8;
+  --bg-light: #f8fafc;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --input-bg: #f1f5f9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body.auth-page {
+  font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Abstract futuristic background: spheres + flowing lines */
+.auth-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 25%, #f8fafc 50%, #e2e8f0 100%);
+}
+
+/* Large smooth sphere/orb on the left */
+.auth-bg::before {
+  content: '';
+  position: absolute;
+  width:  min(70vw, 500px);
+  height: min(70vw, 500px);
+  left: -15%;
+  top: 20%;
+  background: radial-gradient(circle at 30% 30%, rgba(37, 99, 235, 0.15), rgba(56, 189, 248, 0.08));
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+/* Secondary orb */
+.auth-bg::after {
+  content: '';
+  position: absolute;
+  width:  min(50vw, 320px);
+  height: min(50vw, 320px);
+  right: -5%;
+  bottom: 10%;
+  background: radial-gradient(circle at 70% 70%, rgba(14, 165, 233, 0.12), transparent);
+  border-radius: 50%;
+  filter: blur(30px);
+}
+
+/* Flowing lines - subtle SVG-style curves */
+.auth-bg-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(105deg, transparent 40%, rgba(37, 99, 235, 0.04) 50%, transparent 60%),
+    linear-gradient(75deg, transparent 30%, rgba(14, 165, 233, 0.03) 45%, transparent 60%);
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+/* Header - minimal, optional logo/text */
+.auth-header {
+  position: relative;
+  z-index: 10;
+  padding: 24px 5%;
+}
+
+.auth-header .logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--primary-blue);
+  text-decoration: none;
+}
+
+.auth-header a {
+  text-decoration: none;
+}
+
+/* Main - centered card */
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 48px 44px 36px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.auth-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+
+.auth-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+/* Form */
+.auth-form .form-group {
+  margin-bottom: 20px;
+}
+
+.auth-form input {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  font-size: 16px;
+  color: var(--text-dark);
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-form input::placeholder {
+  color: var(--text-muted);
+}
+
+.auth-form input:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Forgot password - below password field */
+.auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: -8px;
+  margin-bottom: 24px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-right: auto;
+}
+
+.remember-me input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-blue);
+  cursor: pointer;
+}
+
+.forgot-link {
+  font-size: 14px;
+  color: var(--primary-blue);
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* Blue Login / Sign up button */
+.auth-submit {
+  width: 100%;
+  height: 52px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary-blue);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  margin-bottom: 20px;
+  transition: background 0.2s;
+}
+
+.auth-submit:hover {
+  background: var(--primary-blue-hover);
+}
+
+/* Or login with */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+.social-login {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.social-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: #fff;
+  color: var(--text-dark);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.social-btn:hover {
+  border-color: var(--primary-blue);
+  background: rgba(37, 99, 235, 0.06);
+  color: var(--primary-blue);
+}
+
+.social-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Don't have an account? Sign up */
+.auth-switch {
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.auth-switch a {
+  color: var(--primary-blue);
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* Sign up page */
+.auth-card.signup-card {
+  max-width: 460px;
+  padding: 44px 40px 36px;
+}
+
+.auth-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 20px;
+  line-height: 1.5;
+}
+
+/* Error message */
+.auth-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 20px;
+  border: 1px solid #fecaca;
+  display: none;
+}
+
+.auth-error.visible {
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .auth-card {
+    padding: 36px 24px 28px;
+  }
+  .auth-card.signup-card {
+    padding: 32px 24px;
+  }
+  .auth-title {
+    font-size: 1.5rem;
+  }
+}

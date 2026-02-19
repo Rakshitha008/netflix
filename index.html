@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix - Watch Movies & TV Shows Online</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="logo">
+          <span class="logo-text">NETFLIX</span>
+        </h1>
+        <nav class="nav">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="#" class="nav-link">TV Shows</a>
+          <a href="#" class="nav-link">Movies</a>
+          <a href="#" class="nav-link">New & Popular</a>
+          <a href="#" class="nav-link">My List</a>
+        </nav>
+        <div class="header-actions">
+          <a href="login.html" class="nav-link" style="margin-right: 8px;">Sign In</a>
+          <button class="icon-btn search-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </button>
+          <button class="icon-btn bell-btn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          </button>
+          <div class="profile">
+            <div class="profile-avatar">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-backdrop">
+        <div class="hero-backdrop-overlay"></div>
+        <img class="hero-backdrop-image" src="" alt="" id="heroBackdrop">
+      </div>
+      <div class="hero-content">
+        <h2 class="hero-title" id="heroTitle">Loading...</h2>
+        <div class="hero-meta">
+          <span class="hero-rating" id="heroRating"></span>
+          <span class="hero-year" id="heroYear"></span>
+          <span class="hero-quality">HD</span>
+        </div>
+        <p class="hero-description" id="heroDescription"></p>
+        <div class="hero-buttons">
+          <button class="btn btn-play">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Play
+          </button>
+          <button class="btn btn-info">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            More Info
+          </button>
+        </div>
+      </div>
+      <div class="hero-fade"></div>
+    </section>
+
+    <!-- Movie Rows -->
+    <main class="content">
+      <div id="movieRows"></div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
